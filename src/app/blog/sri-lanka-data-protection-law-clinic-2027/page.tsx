@@ -68,11 +68,9 @@ export default function DataProtectionLawPostPage() {
       <JsonLd data={graphSchema} />
       <Navbar />
 
-      <main
-        id="main-content"
-        className="min-h-screen bg-[linear-gradient(180deg,#F0F7FF_0%,#E6F1FE_60%,#FAFCFF_100%)] pt-[120px] sm:pt-[140px] pb-[80px] px-4 sm:px-6 relative overflow-hidden"
-      >
-        <div className="max-w-[840px] mx-auto relative z-10 text-left">
+      <main id="main-content" className="sw-page min-h-screen bg-[#F4F7FB] pb-[80px] relative">
+        <div className="sw-page-hero">
+          <div className="max-w-[840px] mx-auto relative z-10 text-left">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-slate-500 mb-6">
             <Link href="/" className="hover:text-[#1D4ED8] transition-colors">
@@ -106,6 +104,10 @@ export default function DataProtectionLawPostPage() {
             </div>
           </header>
 
+          </div>
+        </div>
+
+        <div className="sw-page-body max-w-[840px] mx-auto relative z-10 text-left">
           {/* Legal Notice Disclaimer Box */}
           <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 sm:p-5 mb-6 text-[13px] text-amber-900 leading-relaxed">
             <strong>Notice:</strong> This guide provides general informational analysis regarding Sri Lankan statutory developments and does not constitute formal legal counsel. For specific compliance assessments regarding your practice, consult a qualified attorney. This article makes no legal compliance claims about Suwenzo.

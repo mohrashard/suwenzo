@@ -43,3 +43,171 @@ nav button:focus-visible {
   outline: none !important;
   box-shadow: none !important;
 }
+
+/* ---------- Home: Kelder-style design system ---------- */
+:root {
+  --sw-navy: #071535;
+  --sw-navy-2: #0B2A6B;
+  --sw-blue: #1D4ED8;
+  --sw-sky: #9CC5FF;
+  --sw-accent: #7DD3FC;
+  --sw-paper: #F4F7FB;
+}
+
+/* Halftone dot field, fades in from the sides */
+.sw-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.1px, transparent 1.6px);
+  background-size: 11px 11px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, transparent 28%, #000 78%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, transparent 28%, #000 78%);
+}
+
+.sw-dots-soft {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+/* Dashboard card that flattens as it scrolls into view */
+.sw-tilt {
+  transform: perspective(1400px) rotateX(14deg) scale(0.94);
+  transform-origin: 50% 100%;
+}
+@supports (animation-timeline: view()) {
+  .sw-tilt {
+    animation: sw-untilt linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes sw-untilt {
+  to {
+    transform: perspective(1400px) rotateX(0deg) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-tilt {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Fine wave lines used on navy cards */
+.sw-waves {
+  background-image:
+    radial-gradient(120% 80% at 110% -10%, rgba(156, 197, 255, 0.35), transparent 60%),
+    repeating-radial-gradient(circle at 120% -20%, transparent 0 22px, rgba(255, 255, 255, 0.07) 22px 23px);
+}
+
+/* ---------- Inner pages: navy hero band + light body ---------- */
+.sw-page-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #071535 0%, #0B2A6B 50%, #1D4ED8 100%);
+  padding: 124px 16px 96px;
+  color: #fff;
+}
+@media (min-width: 640px) {
+  .sw-page-hero { padding: 150px 24px 112px; }
+}
+.sw-page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1.1px, transparent 1.6px);
+  background-size: 11px 11px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 90% at 50% 40%, transparent 35%, #000 85%);
+  mask-image: radial-gradient(ellipse 70% 90% at 50% 40%, transparent 35%, #000 85%);
+}
+.sw-page-hero > * { position: relative; }
+.sw-page-hero h1 {
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+.sw-page-hero p,
+.sw-page-hero [class*="text-[#475569]"] { color: rgba(255, 255, 255, 0.75); }
+.sw-page-hero [class*="text-slate-5"],
+.sw-page-hero [class*="text-slate-6"] { color: rgba(255, 255, 255, 0.6); }
+.sw-page-hero [class*="text-slate-6"] strong { color: #fff; }
+.sw-page-hero [class*="border-slate-200"] { border-color: rgba(255, 255, 255, 0.15); }
+.sw-page-hero nav[aria-label="Breadcrumb"] { color: rgba(255, 255, 255, 0.55); }
+.sw-page-hero nav[aria-label="Breadcrumb"] a:hover { color: #fff; }
+.sw-page-hero nav[aria-label="Breadcrumb"] span:last-child { color: #fff; font-weight: 500; }
+.sw-page-hero span[class*="bg-[#0f172a]"] {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+  padding: 4px 12px;
+}
+.sw-page-hero a:not([class*="bg-"]) { color: #9CC5FF; }
+
+.sw-page-body {
+  position: relative;
+  z-index: 10;
+  margin-top: -56px;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: content-box;
+}
+@media (min-width: 640px) {
+  .sw-page-body { padding-left: 24px; padding-right: 24px; }
+}
+
+/* Anchor jumps clear the floating navbar */
+.sw-page-body [id] { scroll-margin-top: 120px; }
+
+/* Body typography and surfaces */
+.sw-page-body h2 {
+  color: #071535;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.sw-page-body section[class*="rounded-[24px]"],
+.sw-page-body div[class*="rounded-[24px]"] {
+  box-shadow: 0 1px 2px rgba(7, 21, 53, 0.04);
+  border-color: rgb(226 232 240 / 0.9);
+}
+.sw-page-body span[class*="bg-[#0f172a]"] {
+  background: #fff;
+  color: #071535;
+  border: 1px solid #E2E8F0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Buttons: blue pills become navy rounded rectangles like the home page */
+.sw-page a[class*="bg-[#1D4ED8]"],
+.sw-page button[class*="bg-[#1D4ED8]"] {
+  background: #071535;
+  border-radius: 12px;
+  box-shadow: none;
+  transform: none;
+}
+.sw-page a[class*="bg-[#1D4ED8]"]:hover,
+.sw-page button[class*="bg-[#1D4ED8]"]:hover { background: #0B2A6B; }
+
+/* Navy CTA card */
+.sw-cta {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    repeating-radial-gradient(circle at 115% -30%, transparent 0 22px, rgba(255, 255, 255, 0.06) 22px 23px),
+    linear-gradient(160deg, #1D4ED8 0%, #0B2A6B 55%, #071535 100%);
+  border: 0;
+}
+.sw-cta h2, .sw-cta h3, .sw-cta strong { color: #fff !important; }
+.sw-cta p { color: rgba(255, 255, 255, 0.72) !important; }
+.sw-cta a:not([class*="bg-"]) { color: #9CC5FF !important; }
+.sw-page .sw-cta a[class*="bg-"] {
+  background: #fff !important;
+  color: #071535 !important;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.sw-page .sw-cta a[class*="bg-"]:hover { background: #EAF2FF !important; }

@@ -30,10 +30,10 @@ export default function HomeFaqAccordion({ items, faqs }: HomeFaqAccordionProps)
         return (
           <div
             key={faq.question}
-            className={`bg-white border rounded-[20px] transition-all duration-200 overflow-hidden ${
+            className={`bg-white border rounded-[18px] transition-all duration-200 overflow-hidden ${
               isOpen
-                ? "border-blue-300 shadow-[0_10px_28px_-6px_rgba(29,78,216,0.1)]"
-                : "border-slate-200/90 shadow-[0_4px_16px_-4px_rgba(29,78,216,0.04)] hover:border-blue-200"
+                ? "border-[#071535]/20 bg-[#F4F7FB]"
+                : "border-slate-200/90 hover:border-slate-300"
             }`}
           >
             <button
@@ -44,14 +44,14 @@ export default function HomeFaqAccordion({ items, faqs }: HomeFaqAccordionProps)
               aria-expanded={isOpen}
               aria-controls={panelId}
             >
-              <h3 className="text-[15.5px] sm:text-[17px] font-bold text-[#0B1B3A] leading-snug tracking-tight group-hover:text-[#1D4ED8] transition-colors pr-2">
+              <h3 className="text-[15.5px] sm:text-[17px] font-semibold text-[#071535] leading-snug tracking-tight group-hover:text-[#1D4ED8] transition-colors pr-2">
                 {faq.question}
               </h3>
 
               <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-200 ${
                   isOpen
-                    ? "bg-[#1D4ED8] text-white"
+                    ? "bg-[#071535] text-white"
                     : "bg-slate-100 text-slate-500 group-hover:bg-blue-50 group-hover:text-[#1D4ED8]"
                 }`}
               >
@@ -70,7 +70,7 @@ export default function HomeFaqAccordion({ items, faqs }: HomeFaqAccordionProps)
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-5 sm:px-6 pb-5 pt-2 text-[14px] sm:text-[15px] text-[#475569] leading-[1.65] border-t border-slate-100/90">
+                <div className="px-5 sm:px-6 pb-5 pt-2 text-[14px] sm:text-[15px] text-[#475569] leading-[1.65] ">
                   {faq.answer}
                 </div>
               </div>

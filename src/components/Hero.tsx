@@ -1,167 +1,173 @@
-import Image from "next/image";
 import { getWhatsAppRedirectUrl } from "@/lib/site";
 import { DEFINITION } from "@/content/site";
+
+const WEEK = [
+  { d: "Mon", v: 31 },
+  { d: "Tue", v: 24 },
+  { d: "Wed", v: 28 },
+  { d: "Thu", v: 22 },
+  { d: "Fri", v: 34 },
+  { d: "Sat", v: 41 },
+  { d: "Sun", v: 6 },
+];
+
+function WeekChart() {
+  const w = 560;
+  const h = 170;
+  const max = 45;
+  const step = w / (WEEK.length - 1);
+  const pts = WEEK.map((p, i) => [i * step, h - (p.v / max) * h] as const);
+  // Smooth curve via cardinal-ish midpoints
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    const mx = (x0 + x1) / 2;
+    d += ` C ${mx} ${y0}, ${mx} ${y1}, ${x1} ${y1}`;
+  }
+  const area = `${d} L ${w} ${h} L 0 ${h} Z`;
+  const [tx, ty] = pts[3];
+  const [px, py] = pts[5];
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h + 26}`} className="w-full h-auto overflow-visible" aria-hidden="true">
+      <defs>
+        <linearGradient id="hero-area" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#9CC5FF" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#9CC5FF" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {[0.25, 0.5, 0.75].map((f) => (
+        <line key={f} x1="0" x2={w} y1={h * f} y2={h * f} stroke="rgba(255,255,255,0.08)" strokeDasharray="3 5" />
+      ))}
+      <path d={area} fill="url(#hero-area)" />
+      <path d={d} fill="none" stroke="#CFE2FF" strokeWidth="2" />
+      <line x1={tx} x2={tx} y1={ty} y2={h} stroke="rgba(255,255,255,0.35)" strokeDasharray="2 4" />
+      <circle cx={tx} cy={ty} r="5" fill="#fff" />
+      <circle cx={px} cy={py} r="9" fill="#7DD3FC" opacity="0.3" />
+      <circle cx={px} cy={py} r="5" fill="#7DD3FC" />
+      {WEEK.map((p, i) => (
+        <text key={p.d} x={i * step} y={h + 20} fill="rgba(255,255,255,0.45)" fontSize="11" textAnchor={i === 0 ? "start" : i === WEEK.length - 1 ? "end" : "middle"}>
+          {p.d}
+        </text>
+      ))}
+    </svg>
+  );
+}
 
 export default function Hero() {
   const whatsappUrl = getWhatsAppRedirectUrl("hero", "demo");
 
-  const gpStatement =
-    "For private clinics and medical practices, with or without an in-house dispensary, Setup and training included, 3 months free for founding clinics";
-
   return (
     <section
       id="home"
-      className="relative w-full flex flex-col items-center justify-start pt-[115px] md:pt-[135px] px-4 sm:px-6 pb-16 md:pb-24 overflow-hidden scroll-mt-24"
+      className="relative w-full overflow-hidden scroll-mt-24 bg-[linear-gradient(180deg,#071535_0%,#0B2A6B_22%,#1D4ED8_48%,#6FA8FF_72%,#DCEBFF_90%,#F4F7FB_100%)]"
     >
-      {/* Full-width Clinic Photograph Background */}
-      <Image
-        src="/clinic-hero.jpg"
-        alt="Doctor examining patient records on a tablet and desktop computer in a clinic consultation room"
-        fill
-        priority
-        fetchPriority="high"
-        quality={70}
-        sizes="100vw"
-        className="object-cover object-[center_60%] md:object-[center_45%] z-0"
-      />
-
-      {/* Signature White & Blue Gradient overlay spread across the entire Hero section */}
+      {/* Halftone dot field */}
+      <div className="sw-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
+      {/* Lime spark, top right */}
       <div
-        className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.94)_0%,rgba(235,244,255,0.88)_50%,rgba(59,130,246,0.65)_100%)]"
+        className="absolute right-[8%] top-[46%] w-28 h-28 rounded-full pointer-events-none opacity-70 hidden md:block"
+        style={{
+          backgroundImage: "radial-gradient(#BAE6FD 1.4px, transparent 1.9px)",
+          backgroundSize: "9px 9px",
+          WebkitMaskImage: "radial-gradient(circle, #000 20%, transparent 70%)",
+          maskImage: "radial-gradient(circle, #000 20%, transparent 70%)",
+        }}
         aria-hidden="true"
       />
 
-      {/* Subtle text halo strictly behind the headline for clarity */}
-      <div className="absolute top-[12%] left-1/2 -translate-x-1/2 w-[80%] max-w-[760px] h-[220px] bg-white/30 blur-[60px] rounded-full pointer-events-none z-[2]" />
-
-      {/* Seamless transition shade into next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-28 sm:h-36 bg-gradient-to-b from-transparent via-[#FAFCFF]/40 to-[#FAFCFF] pointer-events-none z-[2]" />
-
-      <div className="relative z-10 w-full max-w-[1000px] text-center flex flex-col items-center">
-        {/* Founding badge */}
-        <div className="flex flex-row items-center gap-3 mb-5 justify-center flex-wrap">
-          <div className="bg-white text-[#1D4ED8] px-3.5 py-1 rounded-full text-[13px] font-medium shadow-xs border border-blue-100 whitespace-nowrap">
-            Onboarding 10 founding clinics in Colombo
-          </div>
+      <div className="relative z-10 mx-auto max-w-[1180px] px-4 sm:px-6 pt-[128px] md:pt-[150px] text-center flex flex-col items-center">
+        <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-md px-3 py-1 text-[12.5px] font-medium text-white/90">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#7DD3FC]" />
+          Onboarding 10 founding clinics in Colombo
         </div>
 
-        {/* Single H1 strictly matching specification */}
-        <h1 className="text-[38px] sm:text-[50px] md:text-[58px] lg:text-[64px] font-[800] leading-[1.08] tracking-tight text-[#0B1B3A] mb-5 max-w-[1000px] w-full text-center">
-          <span className="eyebrow block text-[13px] md:text-[14px] font-bold text-[#1D4ED8] tracking-[0.1em] uppercase mb-3">
+        <h1 className="mt-6 text-white font-medium tracking-[-0.035em] leading-[1.02] text-[42px] sm:text-[60px] md:text-[74px] lg:text-[82px] max-w-[980px]">
+          <span className="eyebrow block text-[12px] md:text-[13px] font-semibold tracking-[0.14em] uppercase text-[#9CC5FF] mb-4">
             Clinic software for Sri Lanka:
           </span>
           Prescribe once. <br className="hidden sm:inline" />
-          <span className="whitespace-normal md:whitespace-nowrap">Remember every patient.</span>
+          Remember every patient.
         </h1>
 
-        {/* Canonical Definition Verbatim */}
-        <div className="bg-white/90 backdrop-blur-md border border-blue-100 rounded-2xl p-4 sm:p-5 mb-8 max-w-[820px] mx-auto text-left sm:text-center shadow-[0_4px_20px_-4px_rgba(29,78,216,0.06)]">
-          <p className="text-[15.5px] sm:text-[17px] text-[#0B1B3A] font-semibold leading-snug mb-1.5">
-            {DEFINITION}
-          </p>
-          <p className="text-[13.5px] sm:text-[14.5px] text-[#475569] leading-relaxed">
-            Prescriptions appear on the dispensary screen within seconds, stock levels deduct automatically, and patient visit history remains instantly accessible at every consultation.
-          </p>
+        <p className="mt-6 max-w-[640px] text-[16px] sm:text-[17.5px] leading-[1.6] text-white/80">
+          {DEFINITION}
+        </p>
+
+        <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+          <a
+            href={whatsappUrl}
+            rel="nofollow noopener"
+            className="group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-white hover:bg-[#EAF2FF] text-[#071535] text-[15px] font-semibold shadow-[0_10px_30px_-10px_rgba(7,21,53,0.6)] transition-colors"
+          >
+            Book a 20-minute demo
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+          </a>
+          <a
+            href="#how-it-works"
+            className="inline-flex items-center justify-center h-12 px-6 rounded-xl border border-white/35 bg-white/5 hover:bg-white/10 text-white text-[15px] font-medium backdrop-blur-sm transition-colors"
+          >
+            See how it works
+          </a>
         </div>
 
-        {/* CTAs */}
-        <div className="flex flex-col w-full items-center">
-          <div className="flex flex-row items-center gap-4 w-full md:w-auto justify-center flex-wrap">
-            <a
-              href={whatsappUrl}
-              rel="nofollow noopener"
-              className="flex items-center justify-center bg-[#1D4ED8] hover:bg-[#1e40af] text-white h-[52px] px-8 rounded-full text-[15px] md:text-[16px] font-semibold transition-all duration-300 shadow-[0_8px_20px_rgba(29,78,216,0.25)] hover:shadow-[0_12px_24px_rgba(29,78,216,0.35)] hover:-translate-y-[1px] whitespace-nowrap"
-            >
-              Book a 20-minute demo
-            </a>
+        <p className="mt-5 text-[13px] text-white/65 max-w-[620px]">
+          For private clinics, with or without an in-house dispensary. Setup and training included. 3 months free for founding clinics.
+        </p>
 
-            <a
-              href="#how-it-works"
-              className="flex items-center justify-center gap-2 bg-white hover:bg-[#F8FAFC] text-[#1D4ED8] border border-[#1D4ED8] h-[52px] px-8 rounded-full text-[15px] md:text-[16px] font-semibold transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-[1px] whitespace-nowrap group"
-            >
-              <span>See how it works</span>
-              <svg
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
-          </div>
+        {/* Dashboard card */}
+        <div className="sw-tilt relative mt-14 md:mt-20 w-full max-w-[1060px] text-left">
+          <div className="relative rounded-[22px] sm:rounded-[26px] mb-10 sm:mb-14 overflow-hidden border border-white/15 bg-[linear-gradient(160deg,#0B2A6B_0%,#0A2259_55%,#081B48_100%)] shadow-[0_40px_90px_-30px_rgba(7,21,53,0.75)]">
+            <div className="sw-dots-soft absolute inset-0 opacity-[0.18] pointer-events-none" aria-hidden="true" />
+            <div className="relative grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)]">
+              {/* Left: totals */}
+              <div className="p-6 sm:p-8 lg:border-r border-white/10 flex flex-col">
+                <div className="text-[11.5px] text-white/50">Patients seen this week</div>
+                <div className="mt-2 text-[46px] sm:text-[56px] font-medium tracking-[-0.04em] text-white leading-none">186</div>
+                <div className="mt-3 inline-flex self-start items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11.5px] text-white/85">
+                  <span className="text-[#7DD3FC]" aria-hidden="true">&#8599;</span>
+                  41 returned after a WhatsApp reminder
+                </div>
+                <dl className="mt-8 lg:mt-auto pt-6 space-y-3 text-[13px]">
+                  {[
+                    ["Waiting at the dispensary", "3"],
+                    ["Batches expiring within 60 days", "4"],
+                    ["Prescription to dispensary", "Seconds"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex items-center justify-between border-t border-white/10 pt-3">
+                      <dt className="text-white/55">{k}</dt>
+                      <dd className="text-white font-medium">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
 
-          <div className="mt-5 text-[14px] md:text-[15px] text-[#132A4D] font-medium text-center max-w-[760px] leading-relaxed">
-            {gpStatement}
+              {/* Right: chart */}
+              <div className="p-6 sm:p-8">
+                <div className="flex items-center justify-between gap-3 mb-6">
+                  <div className="text-[11.5px] text-white/50">Demo clinic &middot; illustrative figures</div>
+                  <div className="flex items-center gap-1 rounded-full bg-white/10 p-0.5 text-[11px]" aria-hidden="true">
+                    <span className="px-2.5 py-0.5 text-white/55">Day</span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-white text-[#071535] font-semibold">Week</span>
+                    <span className="px-2.5 py-0.5 text-white/55">Month</span>
+                  </div>
+                </div>
+                <div className="relative">
+                  <WeekChart />
+                  <div className="absolute left-[44%] top-[34%] hidden sm:block rounded-lg bg-white px-3 py-2 text-[11px] leading-tight text-[#071535] shadow-lg">
+                    <div className="text-slate-500">Thu, evening session</div>
+                    <div className="font-semibold">12 reminders sent</div>
+                  </div>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[11.5px] text-white/60">
+                  <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#CFE2FF]" />Consultations</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#7DD3FC]" />Busiest session</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* Remembered, Reminded, Recommended Cards */}
-        <section
-          aria-label="Core Patient Experience Pillars"
-          className="w-full max-w-[1000px] mt-9 md:mt-11 grid grid-cols-1 md:grid-cols-3 gap-4 text-left"
-        >
-          {/* Card 1: Remembered */}
-          <article className="bg-white/95 backdrop-blur-md border border-blue-100/90 rounded-2xl p-5 sm:p-5.5 shadow-[0_4px_20px_-4px_rgba(29,78,216,0.06),0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-start">
-            <div className="flex items-center gap-3 mb-2.5">
-              <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D4ED8] shrink-0">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <polyline points="16 11 18 13 22 9" />
-                </svg>
-              </div>
-              <div className="text-[16px] sm:text-[16.5px] font-bold text-[#0B1B3A] tracking-tight">
-                Remembered.
-              </div>
-            </div>
-            <p className="text-[13.5px] sm:text-[14px] text-[#475569] leading-[1.6]">
-              Greet every patient like you have never forgotten them.
-            </p>
-          </article>
-
-          {/* Card 2: Reminded */}
-          <article className="bg-white/95 backdrop-blur-md border border-blue-100/90 rounded-2xl p-5 sm:p-5.5 shadow-[0_4px_20px_-4px_rgba(29,78,216,0.06),0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-start">
-            <div className="flex items-center gap-3 mb-2.5">
-              <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D4ED8] shrink-0">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-                </svg>
-              </div>
-              <div className="text-[16px] sm:text-[16.5px] font-bold text-[#0B1B3A] tracking-tight">
-                Reminded.
-              </div>
-            </div>
-            <p className="text-[13.5px] sm:text-[14px] text-[#475569] leading-[1.6]">
-              No patient slips away after the first visit. A gentle reminder brings them back on time.
-            </p>
-          </article>
-
-          {/* Card 3: Recommended */}
-          <article className="bg-white/95 backdrop-blur-md border border-blue-100/90 rounded-2xl p-5 sm:p-5.5 shadow-[0_4px_20px_-4px_rgba(29,78,216,0.06),0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-start">
-            <div className="flex items-center gap-3 mb-2.5">
-              <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1D4ED8] shrink-0">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <div className="text-[16px] sm:text-[16.5px] font-bold text-[#0B1B3A] tracking-tight">
-                Recommended.
-              </div>
-            </div>
-            <p className="text-[13.5px] sm:text-[14px] text-[#475569] leading-[1.6]">
-              Patients who feel known are the ones who tell their neighbours.
-            </p>
-          </article>
-        </section>
       </div>
     </section>
   );

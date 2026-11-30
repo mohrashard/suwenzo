@@ -48,11 +48,9 @@ export default function HowToBringPatientsBackPostPage() {
       <JsonLd data={graphSchema} />
       <Navbar />
 
-      <main
-        id="main-content"
-        className="min-h-screen bg-[linear-gradient(180deg,#F0F7FF_0%,#E6F1FE_60%,#FAFCFF_100%)] pt-[120px] sm:pt-[140px] pb-[80px] px-4 sm:px-6 relative overflow-hidden"
-      >
-        <div className="max-w-[840px] mx-auto relative z-10 text-left">
+      <main id="main-content" className="sw-page min-h-screen bg-[#F4F7FB] pb-[80px] relative">
+        <div className="sw-page-hero">
+          <div className="max-w-[840px] mx-auto relative z-10 text-left">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-slate-500 mb-6">
             <Link href="/" className="hover:text-[#1D4ED8] transition-colors">
@@ -86,6 +84,10 @@ export default function HowToBringPatientsBackPostPage() {
             </div>
           </header>
 
+          </div>
+        </div>
+
+        <div className="sw-page-body max-w-[840px] mx-auto relative z-10 text-left">
           {/* Answer-First Introduction */}
           <div className="bg-white/95 border border-blue-100 rounded-2xl p-5 sm:p-6 mb-8 shadow-xs">
             <p className="text-[15.5px] sm:text-[16.5px] text-[#1E293B] font-medium leading-[1.7] m-0">

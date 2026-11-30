@@ -1,157 +1,172 @@
 import Link from "next/link";
+import SectionTag from "@/components/home/SectionTag";
+
+const STOCK = [
+  { h: 46, low: false },
+  { h: 70, low: false },
+  { h: 58, low: false },
+  { h: 88, low: false },
+  { h: 30, low: true },
+  { h: 64, low: false },
+  { h: 96, low: false },
+];
+
+const DAYS = [
+  { d: "M", n: 5, on: true },
+  { d: "T", n: 6, on: true },
+  { d: "W", n: 7, on: true },
+  { d: "T", n: 8, today: true },
+  { d: "F", n: 9, next: true },
+  { d: "S", n: 10 },
+  { d: "S", n: 11 },
+];
 
 export default function HowItWorks() {
   return (
-    <section
-      className="bg-white py-[84px] sm:py-[104px] px-4 sm:px-6 w-full flex flex-col items-center relative overflow-hidden"
-      id="how-it-works"
-    >
-      {/* Ambient background soft glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] bg-gradient-to-b from-blue-50/50 via-slate-50/20 to-transparent blur-[140px] pointer-events-none rounded-full" />
-
-      {/* Centered Heading Block */}
-      <div className="text-center mb-[40px] sm:mb-[52px] max-w-[800px] relative z-10">
-        <span className="bg-[#0f172a] text-white py-1.5 px-4 rounded-full text-[0.8125rem] font-medium inline-block mb-4 sm:mb-6 tracking-[0.02em] uppercase">
-          HOW IT WORKS
-        </span>
-        <h2 className="text-[clamp(2rem,4.5vw,3.15rem)] font-normal text-[#0B1B3A] leading-[1.12] mb-4 tracking-[-0.03em]">
-          How Suwenzo works: from prescription to follow-up
-        </h2>
-        <p className="text-[1.05rem] text-[#475569]">
-          The same evening session, with handwriting and lost notes taken out.
-        </p>
-      </div>
-
-      <div className="flex flex-col items-center w-full max-w-[1140px] mx-auto relative z-10">
-        {/* H3: What is Suwenzo? Answer Block (40-60 words) */}
-        <div className="w-full max-w-[860px] bg-blue-50/70 border border-blue-100 rounded-2xl p-5 sm:p-6 mb-10 text-left">
-          <h3 className="text-[17px] sm:text-[18px] font-bold text-[#0B1B3A] mb-2">
-            What is Suwenzo?
-          </h3>
-          <p className="text-[14.5px] sm:text-[15.5px] text-[#1E293B] leading-[1.65]">
-            Suwenzo replaces paper prescriptions, handwritten labels and the drawer of phone numbers. The doctor sees the patient&apos;s history and live stock, prescribes on a tablet, and the dispensary screen receives it within seconds. A label prints, and with consent a WhatsApp reminder goes out when the course ends.
-          </p>
-        </div>
-
-        {/* 4-Station Connected Strip */}
-        <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-left">
-            <span className="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider block mb-1">
-              Station 1
-            </span>
-            <div className="font-bold text-[14px] text-[#0B1B3A] mb-1">Doctor&apos;s Desk</div>
-            <p className="text-[12.5px] text-[#64748B] m-0">Tablet prescribing with live stock visible beside each medicine.</p>
+    <section id="how-it-works" className="bg-[#F4F7FB] px-4 sm:px-6 pt-10 sm:pt-16 pb-20 sm:pb-28 scroll-mt-24">
+      <div className="mx-auto max-w-[1180px]">
+        {/* Header row */}
+        <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-6 lg:gap-10 border-t border-slate-200 pt-10 sm:pt-14">
+          <div>
+            <SectionTag>How it works</SectionTag>
           </div>
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-left">
-            <span className="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider block mb-1">
-              Station 2
-            </span>
-            <div className="font-bold text-[14px] text-[#0B1B3A] mb-1">Dispensary</div>
-            <p className="text-[12.5px] text-[#64748B] m-0">Prescription arrives within seconds. Auto-prints thermal labels.</p>
-          </div>
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-left">
-            <span className="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider block mb-1">
-              Station 3
-            </span>
-            <div className="font-bold text-[14px] text-[#0B1B3A] mb-1">Patient Record</div>
-            <p className="text-[12.5px] text-[#64748B] m-0">Complete visit timeline, past diagnoses, and allergy safety flags.</p>
-          </div>
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-left">
-            <span className="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider block mb-1">
-              Station 4
-            </span>
-            <div className="font-bold text-[14px] text-[#0B1B3A] mb-1">Reminders</div>
-            <p className="text-[12.5px] text-[#64748B] m-0">Consent-based WhatsApp reminders when the medicine course concludes.</p>
-          </div>
-        </div>
-
-        {/* Before Suwenzo: 4 compact one-line chips */}
-        <div className="w-full max-w-[960px] mb-12">
-          <div className="text-center text-[12px] font-bold uppercase tracking-wider text-slate-400 mb-3">
-            Before Suwenzo: The Cost of Fragmented Paper
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <div className="py-2.5 px-3.5 rounded-xl bg-red-50/70 border border-red-100 text-left text-[12.5px] text-red-900 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
-              <span>Prescription written twice</span>
-            </div>
-            <div className="py-2.5 px-3.5 rounded-xl bg-red-50/70 border border-red-100 text-left text-[12.5px] text-red-900 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
-              <span>Prescribing without seeing stock</span>
-            </div>
-            <div className="py-2.5 px-3.5 rounded-xl bg-red-50/70 border border-red-100 text-left text-[12.5px] text-red-900 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
-              <span>Every visit starts from zero</span>
-            </div>
-            <div className="py-2.5 px-3.5 rounded-xl bg-red-50/70 border border-red-100 text-left text-[12.5px] text-red-900 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
-              <span>Phone numbers in a drawer</span>
-            </div>
-          </div>
-        </div>
-
-        {/* The 3 Steps Flow */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full text-left mb-10">
-          <div className="p-6 rounded-[22px] bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-8 h-8 rounded-full bg-[#1D4ED8] text-white font-bold text-[13px] flex items-center justify-center">
-                  01
-                </span>
-                <span className="text-[12px] font-bold text-[#1D4ED8] uppercase tracking-wider">Step 1</span>
-              </div>
-              <div className="text-[17px] font-bold text-[#0B1B3A] mb-2">
-                Doctor reviews history, then prescribes
-              </div>
-              <p className="text-[13.5px] text-[#475569] leading-relaxed">
-                Open the patient&apos;s past visits and allergy flags, then choose medicines from your stock list with shelf counts beside each.
+          <div>
+            <h2 className="text-[34px] sm:text-[46px] lg:text-[54px] font-medium tracking-[-0.035em] leading-[1.05] text-[#071535] max-w-[860px]">
+              How Suwenzo works: from prescription to follow-up
+            </h2>
+            <div className="mt-6 max-w-[720px]">
+              <h3 className="text-[15px] font-semibold text-[#071535] mb-1.5">What is Suwenzo?</h3>
+              <p className="text-[15.5px] leading-[1.65] text-[#475569]">
+                Suwenzo replaces paper prescriptions, handwritten labels and the drawer of phone numbers. The doctor sees the patient&apos;s history and live stock, prescribes on a tablet, and the dispensary screen receives it within seconds. A label prints, and with consent a WhatsApp reminder goes out when the course ends.
               </p>
             </div>
           </div>
+        </div>
 
-          <div className="p-6 rounded-[22px] bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-8 h-8 rounded-full bg-[#1D4ED8] text-white font-bold text-[13px] flex items-center justify-center">
-                  02
+        {/* Bento */}
+        <div className="mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* A: Doctor's desk, tall */}
+          <article className="lg:row-span-2 rounded-[22px] bg-white border border-slate-200/80 p-6 sm:p-7 flex flex-col min-h-[380px]">
+            <div className="text-[12px] font-medium text-[#1D4ED8] mb-2">01 &middot; Doctor&apos;s desk</div>
+            <h3 className="text-[19px] font-semibold tracking-[-0.01em] text-[#071535]">Doctor reviews history, then prescribes</h3>
+            <p className="mt-2 text-[14px] leading-[1.6] text-[#475569]">
+              Open the patient&apos;s past visits and allergy flags, then choose medicines from your stock list with shelf counts beside each.
+            </p>
+            <div className="mt-auto pt-10">
+              <div className="relative flex items-end gap-2 h-[170px]" aria-hidden="true">
+                <div className="absolute left-0 right-0 bottom-[38%] border-t border-dashed border-[#1D4ED8]/50" />
+                <span className="absolute right-0 bottom-[38%] -translate-y-1.5 z-10 rounded-md bg-[#071535] text-white text-[10.5px] px-2 py-0.5">
+                  Reorder level
                 </span>
-                <span className="text-[12px] font-bold text-[#1D4ED8] uppercase tracking-wider">Step 2</span>
+                {STOCK.map((s, i) => (
+                  <div key={i} className="flex-1 flex flex-col justify-end h-full">
+                    <div
+                      className={`rounded-t-md ${s.low ? "bg-[#FBBF24]" : i % 2 ? "bg-[#1D4ED8]" : "bg-[#BFD7FF]"}`}
+                      style={{ height: `${s.h}%` }}
+                    />
+                  </div>
+                ))}
               </div>
-              <div className="text-[17px] font-bold text-[#0B1B3A] mb-2">
-                Dispensary receives and prints label
-              </div>
-              <p className="text-[13.5px] text-[#475569] leading-relaxed">
+              <div className="mt-3 text-[11.5px] text-slate-500">Live shelf stock per medicine, visible while prescribing</div>
+            </div>
+          </article>
+
+          {/* B: Evening sessions */}
+          <article className="rounded-[22px] bg-white border border-slate-200/80 p-6 sm:p-7">
+            <h3 className="text-[17px] font-semibold text-[#071535]">Built for the evening session</h3>
+            <p className="mt-1 text-[13px] text-slate-500">Thirty to fifty patients, one connected flow</p>
+            <div className="mt-6 grid grid-cols-7 gap-1.5 text-center" aria-hidden="true">
+              {DAYS.map((x, i) => (
+                <div key={i} className="flex flex-col items-center gap-2">
+                  <span className="text-[10.5px] text-slate-400">{x.d}</span>
+                  <span
+                    className={`w-8 h-8 rounded-lg grid place-items-center text-[12px] font-medium ${
+                      x.today
+                        ? "bg-[#071535] text-white"
+                        : x.on
+                        ? "bg-[#1D4ED8] text-white"
+                        : x.next
+                        ? "border border-[#071535] text-[#071535]"
+                        : "text-slate-300"
+                    }`}
+                  >
+                    {x.n}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          {/* D: Navy dispensary card, tall on the right */}
+          <article className="md:row-span-2 relative overflow-hidden rounded-[22px] bg-[linear-gradient(165deg,#0B2A6B_0%,#0A2259_60%,#071535_100%)] text-white p-6 sm:p-7 flex flex-col min-h-[380px]">
+            <div className="sw-waves absolute inset-0 pointer-events-none" aria-hidden="true" />
+            <div className="relative">
+              <div className="text-[64px] sm:text-[80px] font-medium tracking-[-0.05em] leading-none">Rx&rarr;</div>
+              <ol className="mt-8 space-y-5 border-l border-white/20 pl-5 text-[13px]">
+                <li className="relative">
+                  <span className="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-white" />
+                  <div className="text-white/55 text-[11.5px]">18:42:05</div>
+                  <div className="font-medium">Prescription confirmed on the tablet</div>
+                </li>
+                <li className="relative">
+                  <span className="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-white" />
+                  <div className="text-white/55 text-[11.5px]">18:42:08</div>
+                  <div className="font-medium">On the dispensary screen</div>
+                </li>
+                <li className="relative">
+                  <span className="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-[#7DD3FC]" />
+                  <div className="text-white/55 text-[11.5px]">18:42:20</div>
+                  <div className="font-medium">Packet label printed</div>
+                </li>
+              </ol>
+            </div>
+            <div className="relative mt-auto pt-10">
+              <div className="text-[12px] text-[#9CC5FF] mb-1">02 &middot; Dispensary</div>
+              <h3 className="text-[19px] font-semibold">Dispensary receives and prints label</h3>
+              <p className="mt-2 text-[13.5px] leading-[1.6] text-white/70">
                 The prescription arrives on the dispensary screen within seconds. The thermal printer produces clear dosage stickers automatically.
               </p>
             </div>
-          </div>
+          </article>
 
-          <div className="p-6 rounded-[22px] bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-8 h-8 rounded-full bg-[#1D4ED8] text-white font-bold text-[13px] flex items-center justify-center">
-                  03
-                </span>
-                <span className="text-[12px] font-bold text-[#1D4ED8] uppercase tracking-wider">Step 3</span>
-              </div>
-              <div className="text-[17px] font-bold text-[#0B1B3A] mb-2">
-                Stock deducts and reminder queues
-              </div>
-              <p className="text-[13.5px] text-[#475569] leading-relaxed">
+          {/* C: 60-day number */}
+          <article className="rounded-[22px] bg-white border border-slate-200/80 p-6 sm:p-7">
+            <h3 className="text-[17px] font-semibold text-[#071535]">Expiry warnings</h3>
+            <p className="mt-1 text-[13px] text-slate-500">Before a batch reaches the shelf limit</p>
+            <div className="mt-5 flex items-baseline gap-2">
+              <span className="text-[64px] sm:text-[72px] font-medium tracking-[-0.05em] leading-none text-[#071535]">60</span>
+              <span className="text-[22px] text-[#071535]">days</span>
+            </div>
+            <p className="mt-3 text-[13px] leading-[1.6] text-[#475569]">
+              Stock deducts as you prescribe, so there are no manual register tallies at closing.
+            </p>
+          </article>
+
+          {/* E: wide consent card */}
+          <article className="md:col-span-2 lg:col-span-3 rounded-[22px] bg-white border border-slate-200/80 p-6 sm:p-7 flex flex-col md:flex-row md:items-center gap-5 md:gap-10">
+            <div className="md:flex-1">
+              <div className="text-[12px] font-medium text-[#1D4ED8] mb-1.5">03 &middot; Follow-up</div>
+              <h3 className="text-[17px] font-semibold text-[#071535]">Stock deducts and reminder queues</h3>
+              <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#475569] max-w-[560px]">
                 Inventory deducts in real time without manual tallies. With one-tap consent, a WhatsApp reminder goes out when the medicine course concludes.
               </p>
             </div>
-          </div>
+            <div className="flex flex-wrap items-center gap-2 text-[13px]">
+              <span className="rounded-lg bg-[#F4F7FB] border border-slate-200 px-3 py-2 text-[#071535]">Patient consents</span>
+              <span className="text-slate-400" aria-hidden="true">+</span>
+              <span className="rounded-lg bg-[#F4F7FB] border border-slate-200 px-3 py-2 text-[#071535]">Course ends</span>
+              <span className="text-slate-400" aria-hidden="true">=</span>
+              <span className="rounded-lg bg-[#071535] px-3 py-2 font-medium text-white">WhatsApp reminder</span>
+            </div>
+          </article>
         </div>
 
-        {/* Link to /how-it-works */}
-        <div>
+        <div className="mt-8">
           <Link
             href="/how-it-works"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-blue-200 text-[#1D4ED8] text-[14px] font-semibold shadow-xs hover:bg-blue-50 transition-colors"
+            className="inline-flex items-center gap-2 text-[14px] font-medium text-[#071535] hover:text-[#1D4ED8] transition-colors"
           >
-            <span>See the full walkthrough</span>
-            <span aria-hidden="true">&rarr;</span>
+            See the full walkthrough <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
       </div>

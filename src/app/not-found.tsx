@@ -9,16 +9,15 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-[linear-gradient(180deg,#F0F7FF_0%,#E6F1FE_60%,#FAFCFF_100%)] pt-[140px] pb-[100px] px-4 sm:px-6 flex flex-col items-center justify-center text-center relative overflow-hidden">
-        {/* Ambient Top Glow */}
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[360px] bg-gradient-to-b from-blue-200/40 via-white/50 to-transparent blur-[120px] pointer-events-none rounded-full" />
+      <main className="sw-page min-h-screen bg-[linear-gradient(180deg,#071535_0%,#0B2A6B_50%,#1D4ED8_100%)] pt-[140px] pb-[100px] px-4 sm:px-6 flex flex-col items-center justify-center text-center relative overflow-hidden">
+        <div className="sw-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
 
         <div className="max-w-[680px] mx-auto relative z-10 bg-white border border-slate-200/90 rounded-[28px] p-8 sm:p-12 shadow-[0_12px_40px_-10px_rgba(29,78,216,0.08)]">
           <span className="bg-[#0f172a] text-white py-1.5 px-4 rounded-full text-[0.8125rem] font-medium inline-block mb-5 uppercase tracking-[0.02em]">
             404 Error
           </span>
 
-          <h1 className="text-[2.25rem] sm:text-[3rem] font-bold text-[#0B1B3A] leading-tight mb-4 tracking-[-0.03em]">
+          <h1 className="text-[2.25rem] sm:text-[3rem] font-medium text-[#071535] leading-tight mb-4 tracking-[-0.035em]">
             Page Not Found
           </h1>
 

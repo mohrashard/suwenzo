@@ -41,11 +41,9 @@ export default function ClinicsWithDispensaryPage() {
       <JsonLd data={graphSchema} />
       <Navbar />
 
-      <main
-        id="main-content"
-        className="min-h-screen bg-[linear-gradient(180deg,#F0F7FF_0%,#E6F1FE_60%,#FAFCFF_100%)] pt-[120px] sm:pt-[140px] pb-[80px] px-4 sm:px-6 relative overflow-hidden"
-      >
-        <div className="max-w-[960px] mx-auto relative z-10 text-left">
+      <main id="main-content" className="sw-page min-h-screen bg-[#F4F7FB] pb-[80px] relative">
+        <div className="sw-page-hero">
+          <div className="max-w-[960px] mx-auto relative z-10 text-left">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-slate-500 mb-6">
             <Link href="/" className="hover:text-[#1D4ED8] transition-colors">
@@ -72,6 +70,10 @@ export default function ClinicsWithDispensaryPage() {
             </p>
           </div>
 
+          </div>
+        </div>
+
+        <div className="sw-page-body max-w-[960px] mx-auto relative z-10 text-left">
           {/* Canonical Definition Box */}
           <div className="bg-white/95 border border-blue-100 rounded-2xl p-5 sm:p-6 mb-10 shadow-xs">
             <p className="text-[16px] sm:text-[17.5px] font-semibold text-[#0B1B3A] leading-snug mb-2">
@@ -176,7 +178,7 @@ export default function ClinicsWithDispensaryPage() {
             </section>
 
             {/* Related Practices & Demo CTA (Section 7 Internal Linking) */}
-            <section className="bg-gradient-to-r from-blue-50 to-indigo-50/40 border border-blue-200 rounded-[24px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <section className="sw-cta rounded-[24px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
               <div>
                 <h3 className="text-[17px] sm:text-[19px] font-bold text-[#0B1B3A] mb-2">
                   See the dispensary flow live in 20 minutes

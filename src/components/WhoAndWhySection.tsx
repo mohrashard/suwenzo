@@ -1,6 +1,89 @@
 import Link from "next/link";
 import Image from "next/image";
+import SectionTag from "@/components/home/SectionTag";
 import { getWhatsAppRedirectUrl } from "@/lib/site";
+
+function Panel({ title, value, children }: { title: string; value: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-[14px] bg-[#F4F7FB] border border-slate-200/70 p-4 h-[150px] flex flex-col" aria-hidden="true">
+      <div className="flex items-center justify-between text-[11.5px]">
+        <span className="text-slate-500">{title}</span>
+        <span className="font-semibold text-[#071535]">{value}</span>
+      </div>
+      <div className="mt-auto">{children}</div>
+    </div>
+  );
+}
+
+const visuals = {
+  dispensary: (
+    <Panel title="Paracetamol 500mg" value="1,240 left">
+      <div className="flex items-end gap-2 h-[72px]">
+        {[100, 82, 66, 48, 30, 18].map((h, i) => (
+          <div key={i} className={`flex-1 rounded-t ${i < 2 ? "bg-[#1D4ED8]" : i < 4 ? "bg-[#6FA8FF]" : "bg-[#BFD7FF]"}`} style={{ height: `${h}%` }} />
+        ))}
+      </div>
+      <div className="mt-2 flex justify-between text-[10px] text-slate-400">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+    </Panel>
+  ),
+  consulting: (
+    <Panel title="Prescription slip" value="Ready">
+      <div className="space-y-2 text-[11px]">
+        {[
+          ["Amoxicillin 500mg", "TDS x 5d"],
+          ["Cetirizine 10mg", "Nocte x 7d"],
+        ].map(([m, d]) => (
+          <div key={m} className="flex justify-between rounded-md bg-white border border-slate-200 px-2.5 py-1.5">
+            <span className="text-[#071535] font-medium">{m}</span>
+            <span className="text-slate-500">{d}</span>
+          </div>
+        ))}
+        <div className="flex gap-1.5">
+          <span className="rounded-md bg-[#071535] text-white px-2 py-1">Print</span>
+          <span className="rounded-md bg-[#DCFCE7] text-[#166534] px-2 py-1">WhatsApp</span>
+        </div>
+      </div>
+    </Panel>
+  ),
+  solo: (
+    <Panel title="Evening session" value="42 patients">
+      <div className="relative">
+        <div className="h-px bg-slate-300" />
+        <div className="absolute left-[8%] -top-[5px] w-2.5 h-2.5 rounded-full border-2 border-[#071535] bg-white" />
+        <div className="absolute left-[92%] -top-[5px] w-2.5 h-2.5 rounded-full bg-[#1D4ED8]" />
+      </div>
+      <div className="mt-4 grid grid-cols-2 text-[11px]">
+        <div>
+          <div className="font-semibold text-[#071535]">4:30 pm</div>
+          <div className="text-slate-500">Doors open</div>
+        </div>
+        <div className="text-right">
+          <div className="font-semibold text-[#071535]">9:00 pm</div>
+          <div className="text-slate-500">Last patient</div>
+        </div>
+      </div>
+    </Panel>
+  ),
+  multi: (
+    <Panel title="Shared dispensary queue" value="3 doctors">
+      <div className="space-y-1.5 text-[11px]">
+        {[
+          ["Dr. A", "Room 1", "bg-[#1D4ED8]"],
+          ["Dr. B", "Room 2", "bg-[#6FA8FF]"],
+          ["Dr. C", "Branch 2", "bg-[#071535]"],
+        ].map(([n, r, c]) => (
+          <div key={n} className="flex items-center gap-2">
+            <span className={`w-5 h-5 rounded-full ${c}`} />
+            <span className="font-medium text-[#071535]">{n}</span>
+            <span className="ml-auto text-slate-500">{r}</span>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  ),
+};
 
 export default function WhoAndWhySection() {
   const whatsappDemoUrl = getWhatsAppRedirectUrl("who-its-for", "demo");
@@ -8,198 +91,115 @@ export default function WhoAndWhySection() {
 
   const clinicalProfiles = [
     {
-      badge: "In-House Dispensary",
-      badgeColor: "bg-blue-50 text-[#1D4ED8] border-blue-100",
-      tier: "Dispensary Clinics",
+      visual: visuals.dispensary,
       headline: "Clinics with an in-house dispensary",
       description:
         "For clinics that stock and dispense their own medicines. Doctor prescribes on tablet, live stock deducts instantly, and clear thermal packet labels print automatically.",
-      features: [
-        "Live shelf stock tracking while prescribing",
-        "Automatic thermal packet labels at dispensary counter",
-        "60-day expiry warning alerts",
-      ],
+      features: ["Live shelf stock while prescribing", "Automatic thermal packet labels", "60-day expiry warning alerts"],
       link: "/for/clinics-with-dispensary",
       ctaText: "Book demo",
       ctaLink: whatsappDemoUrl,
-      highlight: true,
     },
     {
-      badge: "Consulting Only",
-      badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-100",
-      tier: "Consulting Only",
+      visual: visuals.consulting,
       headline: "Consulting-only practices",
       description:
         "For doctors who prescribe without keeping medicine stock. Choose from the full Sri Lankan medicine directory and give patients a clean printed or WhatsApp prescription.",
-      features: [
-        "Full Sri Lankan medicine directory pre-loaded",
-        "Patient visit and allergy history on file",
-        "Printed or WhatsApp prescription slip",
-      ],
+      features: ["Sri Lankan medicine directory pre-loaded", "Visit and allergy history on file", "Printed or WhatsApp prescription slip"],
       link: "/for/consulting-only-practices",
       ctaText: "Book demo",
       ctaLink: whatsappDemoUrl,
-      highlight: false,
     },
     {
-      badge: "Solo Practices",
-      badgeColor: "bg-slate-100 text-slate-700 border-slate-200",
-      tier: "Solo Practices",
+      visual: visuals.solo,
       headline: "Solo practices",
       description:
         "For solo general practitioners running fast evening surgeries. Single doctor login, instant patient history search, and rapid prescribing without carbon copies.",
-      features: [
-        "Fast tablet prescribing for evening sessions",
-        "Instant patient history by phone or NIC",
-        "WhatsApp reminders bring patients back on time",
-      ],
+      features: ["Fast tablet prescribing", "Patient history by phone or NIC", "WhatsApp reminders bring patients back"],
       link: "/for/solo-doctors",
       ctaText: "Book demo",
       ctaLink: whatsappDemoUrl,
-      highlight: false,
     },
     {
-      badge: "Multi-Doctor & Branches",
-      badgeColor: "bg-purple-50 text-purple-700 border-purple-100",
-      tier: "Centres & Branches",
+      visual: visuals.multi,
       headline: "Multi-doctor centres and branches",
       description:
         "For shared medical centres and branch groups. Individual doctor logins keep patient notes organized while sharing the front desk and central dispensary queue.",
-      features: [
-        "Separate doctor logins with private notes",
-        "Shared front desk and dispensary queue",
-        "Multi-branch configuration with dedicated onboarding",
-      ],
+      features: ["Separate doctor logins and notes", "Shared front desk and dispensary queue", "Multi-branch setup with onboarding"],
       link: "/for/multi-doctor-practices",
-      ctaText: "Discuss multi-branch",
+      ctaText: "Talk to us",
       ctaLink: whatsappMultiBranchUrl,
-      highlight: false,
     },
   ];
 
   return (
     <div id="who-and-why">
-      <section
-        className="bg-white py-[84px] sm:py-[104px] px-4 sm:px-6 w-full flex flex-col items-center relative overflow-hidden"
-        id="who-its-for"
-      >
-        {/* Ambient soft glow */}
-        <div className="absolute top-[15%] left-1/2 -translate-x-1/2 w-[700px] sm:w-[1100px] h-[500px] bg-gradient-to-b from-blue-50/50 via-slate-50/20 to-transparent blur-[130px] pointer-events-none rounded-full" />
-
-        <div className="max-w-[1140px] w-full flex flex-col items-center relative z-10">
-          {/* Header Block */}
-          <div className="text-center mb-10 sm:mb-[48px] max-w-[820px] mx-auto">
-            <span className="bg-[#0f172a] text-white py-1.5 px-4 rounded-full text-[0.8125rem] font-medium inline-block mb-4 sm:mb-6 tracking-[0.02em] uppercase">
-              WHO IT&apos;S FOR
-            </span>
-            <h2 className="text-[1.85rem] sm:text-[clamp(2.25rem,4.5vw,3.15rem)] font-normal text-[#0B1B3A] leading-[1.15] mb-3 sm:mb-4 tracking-[-0.03em]">
-              Software for solo doctors, dispensary clinics and multi-doctor centres
-            </h2>
-            <p className="text-[1rem] sm:text-[1.125rem] text-[#475569] leading-[1.6] max-w-[660px] mx-auto">
-              Suwenzo fits the outpatient workflow of your practice without forcing you to change how you practise medicine.
-            </p>
+      <section id="who-its-for" className="bg-[#F4F7FB] px-4 sm:px-6 py-20 sm:py-28 scroll-mt-24">
+        <div className="mx-auto max-w-[1180px]">
+          <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-6 lg:gap-10 border-t border-slate-200 pt-10 sm:pt-14">
+            <div>
+              <SectionTag>Who it&apos;s for</SectionTag>
+            </div>
+            <div>
+              <h2 className="text-[32px] sm:text-[44px] lg:text-[50px] font-medium tracking-[-0.035em] leading-[1.06] text-[#071535] max-w-[860px]">
+                Software for solo doctors, dispensary clinics and multi-doctor centres
+              </h2>
+              <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.6] text-[#475569] max-w-[620px]">
+                Suwenzo fits the outpatient workflow of your practice without forcing you to change how you practise medicine.
+              </p>
+            </div>
           </div>
 
-          {/* 4 Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 w-full mb-14 sm:mb-20">
-            {clinicalProfiles.map((item, idx) => (
-              <div
-                key={idx}
-                className={`rounded-[22px] sm:rounded-[26px] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 text-left ${
-                  item.highlight
-                    ? "bg-gradient-to-b from-white via-blue-50/20 to-blue-50/40 border-2 border-blue-200/90 shadow-[0_12px_35px_-8px_rgba(29,78,216,0.1)] hover:border-blue-300"
-                    : "bg-white border border-slate-200/90 shadow-[0_10px_30px_-8px_rgba(0,0,0,0.04)] hover:border-slate-300 hover:shadow-xs"
-                }`}
-              >
-                <div>
-                  {/* Card Top Row */}
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border uppercase tracking-wider ${item.badgeColor}`}>
-                      {item.badge}
-                    </span>
-                    <span className="text-[11.5px] font-medium text-slate-500">
-                      {item.tier}
-                    </span>
-                  </div>
-
-                  {/* Card Title */}
-                  <h3 className="text-[1.3rem] sm:text-[1.45rem] font-bold text-[#0B1B3A] mb-2 leading-snug">
-                    {item.headline}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-[13.5px] sm:text-[14px] text-[#475569] leading-[1.6] mb-4">
-                    {item.description}
-                  </p>
-
-                  {/* Feature Bullets */}
-                  <div className="space-y-2 mb-5 pt-3 border-t border-slate-100">
-                    {item.features.map((feat, fIdx) => (
-                      <div key={fIdx} className="flex items-center text-[13px] text-[#1E293B]">
-                        <svg className="w-4 h-4 text-[#1D4ED8] mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
+          <div className="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {clinicalProfiles.map((item) => (
+              <article key={item.link} className="rounded-[22px] bg-white border border-slate-200/80 p-3 flex flex-col">
+                {item.visual}
+                <div className="px-2.5 pt-5 pb-2 flex flex-col flex-1">
+                  <h3 className="text-[16.5px] font-semibold leading-snug tracking-[-0.01em] text-[#071535]">{item.headline}</h3>
+                  <p className="mt-2 text-[13.5px] leading-[1.6] text-[#475569]">{item.description}</p>
+                  <ul className="mt-4 mb-5 space-y-2 text-[12.5px] text-[#071535]">
+                    {item.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2">
+                        <span className="mt-[6px] w-1.5 h-1.5 rounded-full bg-[#1D4ED8] shrink-0" />
                         <span>{feat}</span>
-                      </div>
+                      </li>
                     ))}
+                  </ul>
+                  <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[12.5px] font-medium">
+                    <Link href={item.link} className="text-[#071535] hover:text-[#1D4ED8] inline-flex items-center gap-1">
+                      Read workflow <span aria-hidden="true">&rarr;</span>
+                    </Link>
+                    <a href={item.ctaLink} rel="nofollow noopener" className="text-[#1D4ED8] hover:underline">
+                      {item.ctaText}
+                    </a>
                   </div>
                 </div>
-
-                {/* Bottom Row */}
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <Link
-                    href={item.link}
-                    className="text-[13px] font-semibold text-[#1D4ED8] hover:underline inline-flex items-center gap-1"
-                  >
-                    <span>Read workflow</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </Link>
-
-                  <a
-                    href={item.ctaLink}
-                    rel="nofollow noopener"
-                    className="text-[13px] font-semibold text-[#1D4ED8] hover:text-[#1e40af] inline-flex items-center gap-1 transition-colors"
-                  >
-                    <span>{item.ctaText}</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </a>
-                </div>
-              </div>
+              </article>
             ))}
           </div>
 
-          {/* Founder Note (3 sentences max from Why we built it, no personal name) */}
-          <div className="w-full max-w-[860px] bg-[#F8FAFC] border border-blue-100/90 rounded-[22px] p-6 sm:p-8 shadow-xs text-left">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8] mb-2">
-              Our Perspective
-            </div>
-            <p className="text-[14.5px] sm:text-[15.5px] text-[#334155] leading-[1.7] mb-4">
-              In private medical practices across Sri Lanka, doctors routinely see thirty to fifty patients in an evening surgery while dispensers decode rushed handwriting on paper envelopes. Paper fails because clinical notes, dispensary queues and patient follow-up operate as disconnected fragments. We built Suwenzo to give private clinics one calm, connected system that is configured with you before your first digital patient.
-            </p>
-            <div className="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-slate-200/80">
-              <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center p-1">
-                  <Image
-                    src="/swlogocopy.svg"
-                    alt="Suwenzo"
-                    width={20}
-                    height={20}
-                    className="w-full h-full object-contain"
-                  />
+          {/* Perspective card */}
+          <div className="mt-6 relative overflow-hidden rounded-[24px] bg-[linear-gradient(160deg,#0B2A6B_0%,#1D4ED8_70%,#3B7BFF_100%)] text-white p-7 sm:p-10">
+            <div className="sw-waves absolute inset-0 pointer-events-none" aria-hidden="true" />
+            <div className="relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-8 items-end">
+              <div>
+                <div className="text-[12px] text-[#9CC5FF] mb-3">Our perspective</div>
+                <p className="text-[18px] sm:text-[22px] leading-[1.45] tracking-[-0.01em] max-w-[760px]">
+                  In private medical practices across Sri Lanka, doctors routinely see thirty to fifty patients in an evening surgery while dispensers decode rushed handwriting on paper envelopes. Paper fails because clinical notes, dispensary queues and patient follow-up operate as disconnected fragments. We built Suwenzo to give private clinics one calm, connected system that is configured with you before your first digital patient.
+                </p>
+                <div className="mt-6 flex items-center gap-2.5 text-[13px]">
+                  <span className="w-7 h-7 rounded-full bg-white p-1 grid place-items-center">
+                    <Image src="/swlogocopy.svg" alt="" width={20} height={20} className="w-full h-full object-contain" />
+                  </span>
+                  <span className="font-semibold">The Suwenzo team</span>
+                  <span className="text-white/60">&middot; Colombo, Sri Lanka</span>
                 </div>
-                <span className="text-[13px] font-bold text-[#0B1B3A]">
-                  The Suwenzo team
-                </span>
-                <span className="text-[12px] text-slate-500">
-                  &bull; Colombo, Sri Lanka
-                </span>
               </div>
               <Link
                 href="/about"
-                className="text-[13px] font-semibold text-[#1D4ED8] hover:underline inline-flex items-center gap-1"
+                className="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-white text-[#071535] text-[14px] font-medium hover:bg-[#EAF2FF] transition-colors"
               >
-                <span>Read our story</span>
-                <span aria-hidden="true">&rarr;</span>
+                Read our story
               </Link>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import HomeFaqAccordion from "@/components/HomeFaqAccordion";
+import SectionTag from "@/components/home/SectionTag";
 import { getFaqPageSchema, buildGraphSchema } from "@/lib/schemas";
 import { getWhatsAppRedirectUrl } from "@/lib/site";
 import { getHomepageFaqs } from "@/content/site";
@@ -17,24 +18,21 @@ export default function FaqSection() {
 
   return (
     <section
-      className="bg-[linear-gradient(180deg,#F0F7FF_0%,#E6F1FE_100%)] py-[84px] sm:py-[104px] px-4 sm:px-6 w-full flex flex-col items-center relative overflow-hidden"
+      className="bg-white py-20 sm:py-28 px-4 sm:px-6 w-full flex flex-col items-center relative overflow-hidden scroll-mt-24"
       id="faq"
     >
       <JsonLd data={faqJsonLd} />
 
-      {/* Ambient background soft glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-blue-200/30 via-white/40 to-transparent blur-[130px] pointer-events-none rounded-full" />
-
       {/* Main Two-Column Layout */}
-      <div className="max-w-[1140px] w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 relative z-10 items-start">
+      <div className="max-w-[1180px] w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 relative z-10 items-start">
         
         {/* Left Column: Heading & Note */}
         <div className="lg:col-span-5 lg:sticky lg:top-28 text-left">
-          <span className="bg-[#0f172a] text-white py-1.5 px-4 rounded-full text-[0.8125rem] font-medium inline-block mb-4 sm:mb-6 tracking-[0.02em] uppercase">
-            FAQ
-          </span>
+          <div className="mb-5">
+            <SectionTag>FAQ</SectionTag>
+          </div>
           
-          <h2 className="text-[2rem] sm:text-[clamp(2.25rem,4.5vw,3rem)] font-normal text-[#0B1B3A] leading-[1.15] mb-4 tracking-[-0.03em]">
+          <h2 className="text-[32px] sm:text-[44px] font-medium text-[#071535] leading-[1.06] mb-5 tracking-[-0.035em]">
             Clinic software FAQ for Sri Lankan doctors
           </h2>
 
@@ -45,14 +43,14 @@ export default function FaqSection() {
           <div className="mb-8">
             <Link
               href="/faq"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-blue-200 text-[#1D4ED8] text-[13.5px] font-semibold shadow-2xs hover:bg-blue-50 transition-colors"
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#071535] hover:bg-[#0B2A6B] text-white text-[13.5px] font-medium transition-colors"
             >
               <span>See all questions</span>
               <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
 
-          <div className="pt-6 border-t border-blue-200/60">
+          <div className="pt-6 border-t border-slate-200">
             <a
               href={whatsappUrl}
               rel="nofollow noopener"
