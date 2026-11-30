@@ -27,6 +27,17 @@ Key Differentiators in Copy:
 | Process | how clinic software works | prescription to dispensary workflow | Informational | /how-it-works |
 | Entity | Suwenzo | what is Suwenzo, Suwenzo clinic software | Navigational | /, /facts, /about |
 
+## Blog Clusters (informational, supports commercial spokes)
+
+| Primary Keyword | Secondary / Variants | Intent | Target Page | Supports |
+|---|---|---|---|---|
+| medicine stock management | medicine stock register (format), medicine expiry register, near expiry medicine, FEFO vs FIFO, medicine stock management in Excel, reorder level | Informational | /blog/manage-medicine-stock-expiry-clinic-dispensary | /features/stock-and-expiry, /for/clinics-with-dispensary |
+
+Research notes (2026-11-30, Google autocomplete with gl=lk):
+- Avoid "dispensary stock" as a keyword: autocomplete resolves it to US cannabis dispensaries. Use "medicine stock" / "medicine stock register" instead.
+- "medicine stock register format", "medicine expiry register format" and "medicine stock management in excel" show strong template-seeking intent; the post includes register formats and Excel formulas to satisfy it.
+- "pharmacy management system sri lanka" and "hospital management system sri lanka" appear as Sri Lanka-specific completions; "OPD software for clinic" appears globally. Validate in Search Console before building pages.
+
 ## Queries to Validate with Search Console (Do NOT build standalone pages yet)
 The following query themes must be verified with Google Search Console impressions before any dedicated landing page investment:
 - Sinhala-language queries (e.g., Sinhala clinical search phrases) (status: to validate)

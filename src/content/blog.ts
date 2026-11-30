@@ -70,39 +70,21 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
   {
-    title: "How to manage medicine stock and expiry in a clinic dispensary",
+    title: "Medicine stock management for clinic dispensaries in Sri Lanka",
     description:
-      "Best practices for tracking shelf inventory, setting 60-day expiry warnings, and rotating pharmaceutical batches in Sri Lankan clinic dispensaries.",
+      "How to run a medicine stock register, expiry register and FEFO rotation in a Sri Lankan clinic dispensary, with register formats and reorder levels.",
     slug: "manage-medicine-stock-expiry-clinic-dispensary",
-    datePublished: "2026-10-12T08:00:00+05:30",
-    dateModified: "2026-10-23T08:00:00+05:30",
-    primaryKeyword: "dispensary stock management",
+    datePublished: "2026-11-30T08:00:00+05:30",
+    dateModified: "2026-11-30T08:00:00+05:30",
+    primaryKeyword: "medicine stock management",
     author: "Suwenzo team",
     relatedFeaturePath: "/features/stock-and-expiry",
     relatedFeatureAnchor: "medicine stock and expiry tracking",
     relatedPracticePath: "/for/clinics-with-dispensary",
-    relatedPracticeAnchor: "dispensary management system",
-    readingTime: "4 min read",
-    isFull: false,
-    published: false,
-    outline: [
-      {
-        heading: "1. Why manual inventory notebooks fail busy clinic dispensaries",
-        summary: "Discrepancies between evening prescriptions and actual shelf counts.",
-      },
-      {
-        heading: "2. Setting up FEFO (First-Expired, First-Out) rotation",
-        summary: "Prioritizing older pharmaceutical batches to minimize expired drug write-offs.",
-      },
-      {
-        heading: "3. Establishing 60-day expiry warning triggers",
-        summary: "Early warning alerts that allow returning near-expiry stock to distributors.",
-      },
-      {
-        heading: "4. Live stock visibility during physician prescribing",
-        summary: "Preventing consultations from stalling when physical inventory runs out.",
-      },
-    ],
+    relatedPracticeAnchor: "clinic dispensary software",
+    readingTime: "9 min read",
+    isFull: true,
+    published: true,
   },
   {
     title: "Sri Lanka's data protection law and your clinic: what changes on 1 January 2027",

@@ -272,7 +272,6 @@ if (brokenLinks === 0) {
 console.log("\nChecking unpublished posts noindex & exclusion assertions...");
 const UNPUBLISHED_ROUTES = [
   "/blog/paper-vs-digital-prescriptions-sri-lanka",
-  "/blog/manage-medicine-stock-expiry-clinic-dispensary",
   "/blog/how-to-bring-patients-back-medicine-course-ends",
   "/blog/clinic-hardware-digital-prescriptions",
 ];
@@ -315,13 +314,13 @@ if (!fs.existsSync(sitemapFileToRead)) {
   const sitemapXml = fs.readFileSync(sitemapFileToRead, "utf-8");
   const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const sitemapCount = locMatches.length;
-  const EXPECTED_COUNT = 21;
+  const EXPECTED_COUNT = 22;
 
   if (sitemapCount !== EXPECTED_COUNT) {
     console.error(`  [FAIL] sitemap URL count is ${sitemapCount} (expected exactly ${EXPECTED_COUNT})`);
     totalErrors++;
   } else {
-    console.log(`  [PASS] sitemap URL count verified: exactly ${sitemapCount} URLs (matches 21 indexable routes)`);
+    console.log(`  [PASS] sitemap URL count verified: exactly ${sitemapCount} URLs (matches 22 indexable routes)`);
   }
 
   // Assert none of the unpublished posts are in sitemap
