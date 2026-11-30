@@ -12,6 +12,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const navLinks = [
+    { name: "Home", href: "/" },
     { name: "How it works", href: "/how-it-works" },
     { name: "Features", href: "/features" },
     { name: "Who it's for", href: "/for" },
