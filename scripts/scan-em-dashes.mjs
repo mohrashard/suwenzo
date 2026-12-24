@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const rootDir = process.cwd();
-const excludedDirs = new Set(["node_modules", ".git", ".gemini", "dist"]);
+const excludedDirs = new Set(["node_modules", ".git", ".gemini", "dist", "growth"]);
 
 function scanDir(dir, fileList = []) {
   if (!fs.existsSync(dir)) return fileList;

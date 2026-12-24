@@ -47,6 +47,14 @@ if (!fs.existsSync(serverAppDir)) {
   process.exit(1);
 }
 
+// Pick up pages added since the list above was written
+const listedFiles = new Set(ROUTES.map((r) => r.filePath));
+for (const rel of fs.readdirSync(serverAppDir, { recursive: true })) {
+  const filePath = path.join(serverAppDir, rel);
+  if (!rel.endsWith(".html") || path.basename(rel).startsWith("_") || listedFiles.has(filePath)) continue;
+  ROUTES.push({ urlPath: "/" + rel.slice(0, -5).replaceAll("\\", "/"), filePath });
+}
+
 for (const route of ROUTES) {
   console.log(`Checking route: ${route.urlPath} ...`);
   if (!fs.existsSync(route.filePath)) {

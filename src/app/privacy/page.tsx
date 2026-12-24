@@ -6,6 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { getBreadcrumbSchema } from "@/lib/schemas";
 import { getWhatsAppRedirectUrl } from "@/lib/site";
+import { GA_ID } from "@/lib/analytics";
 import { BRAND, DEFINITION } from "@/content/site";
 
 export const metadata: Metadata = buildMetadata({
@@ -114,6 +115,11 @@ export default function PrivacyPage() {
               <p>
                 Suwenzo does not sell, rent, or monetize patient records or clinic operational data. Data is shared exclusively with technical infrastructure providers required to operate the service (such as telecommunications APIs for approved WhatsApp notifications) under confidentiality agreements.
               </p>
+              {GA_ID && (
+                <p className="mt-3">
+                  This public website uses Google Analytics to count page visits and clicks on our WhatsApp buttons. It sets cookies in your browser and sends usage data to Google. Advertising features are switched off. You can stop it by blocking cookies for this site.
+                </p>
+              )}
             </section>
 
             <section>

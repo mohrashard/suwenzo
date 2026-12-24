@@ -36,6 +36,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# growth agents: this repo is public, so data, plans and reports stay local
+/growth/*
+!/growth/README.md
+!/growth/context.md
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

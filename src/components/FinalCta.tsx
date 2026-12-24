@@ -1,5 +1,3 @@
-"use client";
-
 import { getWhatsAppRedirectUrl } from "@/lib/site";
 
 const STEPS = [
@@ -32,14 +30,6 @@ const STEPS = [
 export default function FinalCta() {
   const whatsappDemoUrl = getWhatsAppRedirectUrl("final-cta", "demo");
   const whatsappQuestionUrl = getWhatsAppRedirectUrl("final-cta-secondary", "question");
-
-  const handleCtaClick = (buttonName: string) => {
-    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
-    w.gtag?.("event", "demo_booking_click", {
-      event_category: "Conversion",
-      event_label: buttonName,
-    });
-  };
 
   return (
     <section id="demo" className="bg-white px-4 sm:px-6 pb-20 sm:pb-28 scroll-mt-24">
@@ -96,7 +86,6 @@ export default function FinalCta() {
           <a
             href={whatsappDemoUrl}
             rel="nofollow noopener"
-            onClick={() => handleCtaClick("Book Demo Primary")}
             className="group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-white hover:bg-[#EAF2FF] text-[#071535] text-[15px] font-semibold transition-colors"
           >
             Book a 20-minute demo
@@ -105,7 +94,6 @@ export default function FinalCta() {
           <a
             href={whatsappQuestionUrl}
             rel="nofollow noopener"
-            onClick={() => handleCtaClick("Message WhatsApp Secondary")}
             className="inline-flex items-center justify-center h-12 px-6 rounded-xl border border-white/30 bg-white/5 hover:bg-white/10 text-white text-[15px] font-medium transition-colors"
           >
             Message us on WhatsApp

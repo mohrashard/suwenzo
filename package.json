@@ -8,7 +8,10 @@
     "start": "next start",
     "brand": "node scripts/build-brand.mjs",
     "build:og": "node scripts/build-og.mjs",
-    "seo:check": "node scripts/seo-check.mjs"
+    "seo:check": "node scripts/seo-check.mjs",
+    "growth:login": "node scripts/growth/google-login.mjs",
+    "growth:data": "node scripts/growth/fetch-data.mjs",
+    "growth:check": "node scripts/growth/check.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.3",
