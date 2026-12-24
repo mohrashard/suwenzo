@@ -89,10 +89,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     title: "Sri Lanka's data protection law and your clinic: what changes on 1 January 2027",
     description:
-      "What the Personal Data Protection Act means for Sri Lankan private clinics: lawful processing, patient consent, controller duties and digital records.",
+      "What starts for Sri Lankan clinics on 1 January 2027 under the Personal Data Protection Act, what does not yet, and a checklist for patient data.",
     slug: "sri-lanka-data-protection-law-clinic-2027",
     datePublished: "2026-10-16T08:00:00+05:30",
-    dateModified: "2026-10-23T08:00:00+05:30",
+    dateModified: "2026-12-24T08:00:00+05:30",
     primaryKeyword: "patient data protection Sri Lanka",
     author: "Suwenzo team",
     relatedFeaturePath: "/features/patient-records",

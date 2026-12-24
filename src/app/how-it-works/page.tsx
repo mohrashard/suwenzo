@@ -93,7 +93,7 @@ export default function HowItWorksPage() {
                   <strong className="text-[#0B1B3A]">Dispensary receives and prints labels:</strong> The dispensary screen refreshes within seconds. The assistant reviews clear digital dosages and the thermal printer automatically prints adhesive packet labels.
                 </li>
                 <li>
-                  <strong className="text-[#0B1B3A]">Stock deducts and reminder schedules:</strong> Quantities deduct from inventory balances in real time. If patient consent was captured, an automated WhatsApp reminder is queued for when the course concludes.
+                  <strong className="text-[#0B1B3A]">Stock deducts and reminder schedules:</strong> Quantities deduct from inventory balances in real time. If patient consent was captured, an <Link href="/features/whatsapp-reminders" className="text-[#1D4ED8] font-semibold hover:underline">automated WhatsApp reminder</Link> is queued for when the course concludes.
                 </li>
               </ol>
             </section>

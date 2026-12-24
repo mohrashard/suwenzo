@@ -210,7 +210,7 @@ export default function PatientRecordsPage() {
                 <p className="text-[14px] text-[#475569] max-w-[500px]">
                   Schedule an in-person or remote walk-through. Test record lookups and tablet prescribing for your Sri Lankan clinic.
                 </p>
-                {/* Related block: 3 links max */}
+                {/* Related block: 4 links max */}
                 <div className="mt-3 flex flex-wrap gap-3 text-[13px] font-medium text-[#1D4ED8]">
                   <Link href="/features" className="hover:underline">
                     &larr; All Features
@@ -220,6 +220,9 @@ export default function PatientRecordsPage() {
                   </Link>
                   <Link href="/features/stock-and-expiry" className="hover:underline">
                     &rarr; Stock and Expiry
+                  </Link>
+                  <Link href="/features/whatsapp-reminders" className="hover:underline">
+                    &rarr; WhatsApp Reminders
                   </Link>
                 </div>
               </div>
