@@ -1,22 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import Shell from "@/components/inner/Shell";
+import PageHero from "@/components/inner/PageHero";
+import { Cta, Faq, Section, TableScroll } from "@/components/inner/parts";
+import SpotCard from "@/components/home/SpotCard";
 import { buildMetadata } from "@/lib/metadata";
-import {
-  getBreadcrumbSchema,
-  getCollectionPageSchema,
-  getFaqPageSchema,
-  buildGraphSchema,
-} from "@/lib/schemas";
+import { getBreadcrumbSchema, getCollectionPageSchema, getFaqPageSchema, buildGraphSchema } from "@/lib/schemas";
 import { BRAND, DEFINITION, PRACTICE_TYPES, getFaqsByGroup } from "@/content/site";
 import { getWhatsAppRedirectUrl } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Software for Private Clinics in Sri Lanka | Suwenzo",
-  description:
-    "Suwenzo fits solo doctors, clinics with a dispensary, consulting-only practices and multi-doctor centres across Sri Lanka.",
+  description: "Suwenzo fits solo doctors, clinics with a dispensary, consulting-only practices and multi-doctor centres across Sri Lanka.",
   path: "/for",
   ogImage: "/og-for.png",
 });
@@ -32,226 +28,104 @@ export default function ForClinicsHubPage() {
     ]),
     getCollectionPageSchema({
       name: "Software for Private Clinics in Sri Lanka",
-      description:
-        "Suwenzo fits solo doctors, clinics with a dispensary, consulting-only practices and multi-doctor centres across Sri Lanka.",
+      description: "Suwenzo fits solo doctors, clinics with a dispensary, consulting-only practices and multi-doctor centres across Sri Lanka.",
       url: "/for",
     }),
-    getFaqPageSchema(
-      practiceFaqs.map((f) => ({ question: f.question, answer: f.answer }))
-    ),
+    getFaqPageSchema(practiceFaqs.map((f) => ({ question: f.question, answer: f.answer }))),
   ]);
 
   return (
     <>
       <JsonLd data={graphSchema} />
-      <Navbar />
+      <Shell>
+        <PageHero
+          here="Who It's For"
+          kicker="Who it is for"
+          title="Clinic software for every kind of private practice"
+          lead={DEFINITION}
+          demo={whatsappUrl}
+          meta={<>Last updated: {BRAND.lastUpdated} &bull; Practice fit assessment for Sri Lankan doctors</>}
+        >
+          Whether your practice operates an attached dispensary or generates printed slips for external retail pharmacies, Suwenzo adapts without requiring you to remodel
+          your consultation flow.
+        </PageHero>
 
-      <main id="main-content" className="sw-page min-h-screen bg-[#F4F7FB] pb-[80px] relative">
-        <div className="sw-page-hero">
-          <div className="max-w-[1040px] mx-auto relative z-10 text-left">
-          {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-slate-500 mb-6">
-            <Link href="/" className="hover:text-[#1D4ED8] transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-[#0B1B3A] font-semibold">Who It&apos;s For</span>
-          </nav>
-
-          {/* Page Header */}
-          <div className="mb-8">
-            <span className="bg-[#0f172a] text-white py-1.5 px-4 rounded-full text-[0.8125rem] font-medium inline-block mb-4 uppercase tracking-wider">
-              Practice Archetypes
-            </span>
-            <h1 className="text-[2.25rem] sm:text-[3.25rem] font-normal text-[#0B1B3A] leading-[1.12] mb-3 tracking-tight">
-              Clinic software for every kind of private practice
-            </h1>
-            <p className="text-[13px] text-slate-500">
-              Last updated: {BRAND.lastUpdated} &bull; Practice fit assessment for Sri Lankan doctors
-            </p>
-          </div>
-
-          </div>
-        </div>
-
-        <div className="sw-page-body max-w-[1040px] mx-auto relative z-10 text-left">
-          {/* Canonical Definition Box */}
-          <div className="bg-white/95 border border-blue-100 rounded-2xl p-5 sm:p-6 mb-10 shadow-xs">
-            <p className="text-[16px] sm:text-[17.5px] font-semibold text-[#0B1B3A] leading-snug mb-2">
-              {DEFINITION}
-            </p>
-            <p className="text-[14px] text-[#475569] leading-relaxed">
-              Whether your practice operates an attached dispensary or generates printed slips for external retail pharmacies, Suwenzo adapts without requiring you to remodel your consultation flow.
-            </p>
-          </div>
-
-          <div className="space-y-12">
-            {/* H2 1: Which Suwenzo setup fits my practice? */}
-            <section className="bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-xs">
-              <h2 className="text-[1.45rem] sm:text-[1.7rem] font-bold text-[#0B1B3A] mb-4">
-                Which Suwenzo setup fits my practice?
-              </h2>
-              {/* Answer block: 40-60 words */}
-              <p className="text-[15px] sm:text-[16px] text-[#1E293B] font-medium leading-[1.65] bg-blue-50/70 border border-blue-100 p-4 rounded-xl mb-6">
-                The right Suwenzo setup depends on whether your clinic dispenses medicines in-house and how many doctors share the facility. Practices with a dispensary use live stock tracking and thermal packet stickers, while consulting-only doctors use the pre-loaded Sri Lankan drug directory to generate printed or WhatsApp prescriptions.
-              </p>
-
-              {/* Comparison Table */}
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-[13.5px] sm:text-[14px] border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50/80 text-[#0B1B3A]">
-                      <th className="py-3 px-4 font-bold">Practice Archetype</th>
-                      <th className="py-3 px-4 font-bold">Dispensary</th>
-                      <th className="py-3 px-4 font-bold">Doctors</th>
-                      <th className="py-3 px-4 font-bold">What is Used</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 text-[#475569]">
-                    <tr>
-                      <td className="py-3.5 px-4 font-semibold text-[#0B1B3A]">
-                        <Link href="/for/solo-doctors" className="text-[#1D4ED8] hover:underline">
-                          Solo Practices
-                        </Link>
-                      </td>
-                      <td className="py-3.5 px-4">Optional (Yes/No)</td>
-                      <td className="py-3.5 px-4">1 Doctor</td>
-                      <td className="py-3.5 px-4">Patient records, rapid tablet prescribing, WhatsApp reminders</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3.5 px-4 font-semibold text-[#0B1B3A]">
-                        <Link href="/for/clinics-with-dispensary" className="text-[#1D4ED8] hover:underline">
-                          Clinics with Dispensary
-                        </Link>
-                      </td>
-                      <td className="py-3.5 px-4">Yes (In-house)</td>
-                      <td className="py-3.5 px-4">1 to 5+ Doctors</td>
-                      <td className="py-3.5 px-4">Live shelf stock deduction, thermal packet labels, expiry warnings</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3.5 px-4 font-semibold text-[#0B1B3A]">
-                        <Link href="/for/consulting-only-practices" className="text-[#1D4ED8] hover:underline">
-                          Consulting-Only Practices
-                        </Link>
-                      </td>
-                      <td className="py-3.5 px-4">No</td>
-                      <td className="py-3.5 px-4">1 or more</td>
-                      <td className="py-3.5 px-4">National drug list, printed/WhatsApp prescriptions, patient history</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3.5 px-4 font-semibold text-[#0B1B3A]">
-                        <Link href="/for/multi-doctor-practices" className="text-[#1D4ED8] hover:underline">
-                          Multi-Doctor Centres and Branches
-                        </Link>
-                      </td>
-                      <td className="py-3.5 px-4">Yes (Shared queue)</td>
-                      <td className="py-3.5 px-4">Multiple &amp; branches</td>
-                      <td className="py-3.5 px-4">Individual doctor logins, central patient DB, unified dispensary queue</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            {/* 4 Cards Grid */}
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {PRACTICE_TYPES.map((pt) => (
-                <div
-                  key={pt.id}
-                  className="bg-white border border-slate-200/90 rounded-[22px] p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-blue-200 hover:shadow-sm transition-all"
-                >
-                  <div>
-                    <span className="text-[11px] font-bold text-[#1D4ED8] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100 inline-block mb-3 uppercase tracking-wider">
-                      {pt.badge}
-                    </span>
-                    <h3 className="text-[1.35rem] font-bold text-[#0B1B3A] mb-2.5">
-                      {pt.name}
-                    </h3>
-                    <p className="text-[14px] text-[#475569] leading-relaxed mb-4">
-                      {pt.shortDescription}
-                    </p>
-                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 mb-5">
-                      <span className="text-[12px] font-bold text-[#0B1B3A] block mb-0.5">Who this fits:</span>
-                      <span className="text-[13px] text-[#64748B]">{pt.whoItFits}</span>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      href={pt.path}
-                      className="text-[13px] font-semibold text-[#1D4ED8] hover:underline inline-flex items-center gap-1"
-                    >
-                      <span>Read practice workflow</span>
-                      <span aria-hidden="true">&rarr;</span>
-                    </Link>
-                    <a
-                      href={whatsappUrl}
-                      rel="nofollow noopener"
-                      className="text-[12.5px] font-semibold text-slate-600 hover:text-[#1D4ED8]"
-                    >
-                      Book demo &rarr;
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </section>
-
-            {/* FAQ Block */}
-            <section className="bg-white border border-slate-200/90 rounded-[24px] p-6 sm:p-8 shadow-xs">
-              <h2 className="text-[1.45rem] sm:text-[1.7rem] font-bold text-[#0B1B3A] mb-6">
-                Frequently asked questions on practice types
-              </h2>
-              <div className="space-y-4">
-                {practiceFaqs.map((faq) => (
-                  <div key={faq.id} className="border-b border-slate-100 pb-4">
-                    <h3 className="text-[15.5px] font-bold text-[#0B1B3A] mb-1.5">
-                      {faq.question}
-                    </h3>
-                    <p className="text-[14px] text-[#475569] leading-relaxed">
-                      {faq.answer}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-4 pt-2">
-                <Link href="/faq" className="text-[13.5px] text-[#1D4ED8] font-semibold hover:underline">
-                  View full FAQ directory &rarr;
-                </Link>
-              </div>
-            </section>
-
-            {/* Demo CTA */}
-            <section className="sw-cta rounded-[24px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div>
-                <h3 className="text-[17px] sm:text-[19px] font-bold text-[#0B1B3A] mb-2">
-                  Find out how Suwenzo fits your practice
-                </h3>
-                <p className="text-[14px] text-[#475569] max-w-[500px]">
-                  Book an in-person or remote 20-minute demonstration. We can test tablet prescribing and label printing directly at your clinic in Colombo.
+        <Section
+          wide
+          answer
+          title="Which Suwenzo setup fits my practice?"
+          lead="The right Suwenzo setup depends on whether your clinic dispenses medicines in-house and how many doctors share the facility. Practices with a dispensary use live stock tracking and thermal packet stickers, while consulting-only doctors use the pre-loaded Sri Lankan drug directory to generate printed or WhatsApp prescriptions."
+        >
+          <TableScroll label="Suwenzo setup by practice type">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Practice Archetype</th>
+                  <th scope="col">Dispensary</th>
+                  <th scope="col">Doctors</th>
+                  <th scope="col">What is Used</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <Link href="/for/solo-doctors">Solo Practices</Link>
+                  </th>
+                  <td>Optional (Yes/No)</td>
+                  <td>1 Doctor</td>
+                  <td>Patient records, rapid tablet prescribing, WhatsApp reminders</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <Link href="/for/clinics-with-dispensary">Clinics with Dispensary</Link>
+                  </th>
+                  <td>Yes (In-house)</td>
+                  <td>1 to 5+ Doctors</td>
+                  <td>Live shelf stock deduction, thermal packet labels, expiry warnings</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <Link href="/for/consulting-only-practices">Consulting-Only Practices</Link>
+                  </th>
+                  <td>No</td>
+                  <td>1 or more</td>
+                  <td>National drug list, printed/WhatsApp prescriptions, patient history</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <Link href="/for/multi-doctor-practices">Multi-Doctor Centres and Branches</Link>
+                  </th>
+                  <td>Yes (Shared queue)</td>
+                  <td>Multiple &amp; branches</td>
+                  <td>Individual doctor logins, central patient DB, unified dispensary queue</td>
+                </tr>
+              </tbody>
+            </table>
+          </TableScroll>
+          <div className="hx-spot" data-glow="">
+            {PRACTICE_TYPES.map((pt) => (
+              <SpotCard key={pt.id} id={pt.id} tag={pt.badge} title={pt.name} text={pt.shortDescription} href={pt.path} link="Read practice workflow">
+                <p className="ip-fits">
+                  <strong>Who this fits:</strong> {pt.whoItFits}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-3 text-[13px] font-medium text-[#1D4ED8]">
-                  <Link href="/how-it-works" className="hover:underline">
-                    &rarr; How It Works
-                  </Link>
-                  <Link href="/features" className="hover:underline">
-                    &rarr; All Features
-                  </Link>
-                </div>
-              </div>
-
-              <a
-                href={whatsappUrl}
-                rel="nofollow noopener"
-                className="w-full sm:w-auto bg-[#1D4ED8] hover:bg-[#1e40af] text-white font-semibold px-6 py-3 rounded-full text-[14px] text-center shadow-[0_4px_14px_rgba(29,78,216,0.25)] transition-all hover:scale-[1.02] shrink-0"
-              >
-                Book a 20-minute demo
-              </a>
-            </section>
+              </SpotCard>
+            ))}
           </div>
-        </div>
-      </main>
+        </Section>
 
-      <Footer />
+        <Faq title="Frequently asked questions on practice types" items={practiceFaqs} />
+
+        <Cta
+          title="Find out how Suwenzo fits your practice"
+          href={whatsappUrl}
+          links={[
+            ["/how-it-works", "How It Works"],
+            ["/features", "All Features"],
+          ]}
+        >
+          Book an in-person or remote 20-minute demonstration. We can test tablet prescribing and label printing directly at your clinic in Colombo.
+        </Cta>
+      </Shell>
     </>
   );
 }

@@ -15,6 +15,11 @@ import {
   buildGraphSchema,
 } from "@/lib/schemas";
 import { BRAND, DEFINITION } from "@/content/site";
+import HomeMotion from "@/components/home/HomeMotion";
+import WhatIsSuwenzo from "@/components/home/WhatIsSuwenzo";
+import Onboarding from "@/components/home/Onboarding";
+import BlogCards from "@/components/home/BlogCards";
+import "./home.css";
 
 export const metadata: Metadata = buildMetadata({
   title: "Clinic Software for Sri Lanka | Suwenzo",
@@ -46,16 +51,20 @@ export default function Home() {
     <>
       <JsonLd data={homeGraph} />
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" className="hx">
         <Hero />
+        <WhatIsSuwenzo />
         <HowItWorks />
         <FeaturesSection />
         <WhoAndWhySection />
+        <Onboarding />
         <FaqSection />
+        <BlogCards />
         <FinalCta />
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <HomeMotion />
     </>
   );
 }

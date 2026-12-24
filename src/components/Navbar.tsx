@@ -7,9 +7,15 @@ import { usePathname } from "next/navigation";
 import { getWhatsAppRedirectUrl } from "@/lib/site";
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Close the mobile menu on route change
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setMobileMenuOpen(false);
+  }
+  const [scrolled, setScrolled] = useState(false);
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -28,11 +34,6 @@ export default function Navbar() {
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
 
   const whatsappUrl = getWhatsAppRedirectUrl("navbar", "demo");
 
@@ -62,12 +63,12 @@ export default function Navbar() {
             <div className="w-8 h-8 rounded-[10px] p-[1.5px] bg-gradient-to-tr from-[#1D4ED8] via-[#3B82F6] to-[#93C5FD] shadow-[0_2px_8px_rgba(29,78,216,0.2)] shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
               <div className="w-full h-full rounded-[8.5px] bg-white flex items-center justify-center overflow-hidden">
                 <Image
-                  src="/swlogocopy.svg"
+                  src="/icon-192.png"
                   alt="Suwenzo"
                   width={32}
                   height={32}
                   className="w-full h-full object-contain"
-                  priority
+                  loading="eager"
                 />
               </div>
             </div>
