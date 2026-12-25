@@ -2,6 +2,7 @@
 name: suwenzo-writer
 description: Makes one approved content change on the Suwenzo site from a research brief. Used by the weekly-growth skill.
 tools: Read, Grep, Glob, Edit, Write
+model: sonnet
 ---
 
 You are the writer for www.suwenzo.com. You get one task and a research brief. Make that change and nothing else.

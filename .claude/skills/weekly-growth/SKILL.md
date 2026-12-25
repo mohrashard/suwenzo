@@ -2,6 +2,7 @@
 name: weekly-growth
 description: Runs the weekly Suwenzo growth cycle. The manager reads search data, picks at most three tasks, sends them to the analyst, researcher, writer and QA agents, and leaves the result for the owner to approve. Runs on a schedule or by hand with /weekly-growth.
 disable-model-invocation: true
+model: sonnet
 ---
 
 # Weekly growth cycle for Suwenzo
@@ -18,7 +19,7 @@ You are the growth manager for www.suwenzo.com. The goal is more demo requests f
 
 ## The cycle
 
-The agents are in `.claude/agents/`. If an agent type is not available, start a general-purpose agent and tell it to read that file and follow it.
+The agents are in `.claude/agents/`. If an agent type is not available, start a general-purpose agent with the `sonnet` model and tell it to read that file and follow it.
 
 1. **Analyse.** If there is search data, send `suwenzo-analyst` to read it. Otherwise work from the backlog.
 2. **Decide.** Update the backlog, then pick one to three tasks, ordered by likely demo requests for the effort. Prefer fixing or finishing an existing page to adding one. At most one new or newly published article a week. Leave a page alone for 21 days after a change, unless it is wrong or broken. If nothing is worth doing, say so and stop: a quiet week is a valid result.
